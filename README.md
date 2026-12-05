@@ -37,7 +37,7 @@
 先准备 Node.js 22+ / npm 和 Python 3.12。源码方式支持已具备原生依赖的本机；Linux 容器使用下面的 Docker 路径。
 
 ```bash
-git clone https://github.com/a1621577494-dot/facial-agent.git
+git clone https://github.com/17275431449/facial-agent.git
 cd facial-agent
 npm ci
 python3.12 -m venv services/analyzer/.venv
