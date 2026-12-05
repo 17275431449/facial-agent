@@ -1,0 +1,29 @@
+[Unit]
+Description=Facial analysis agent API
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=facial-agent
+Group=facial-agent
+WorkingDirectory=/opt/facial-agent
+Environment=PYTHONUNBUFFERED=1
+Environment=MPLCONFIGDIR=/var/lib/facial-agent/matplotlib
+# Deploy the main agent's generated read-only OSS config here; never oss.env.
+EnvironmentFile=/etc/huamei/media-read.env
+ExecStart=/opt/facial-agent/.venv/bin/python -m facial_agent.api --host 127.0.0.1 --port 8766 --env-file /etc/facial-agent.env
+Restart=always
+RestartSec=10
+TimeoutStopSec=1260
+StateDirectory=facial-agent
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

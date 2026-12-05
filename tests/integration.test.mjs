@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes,randomUUID} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import pg from 'pg';
+const adminUrl=process.env.FACIAL_TEST_ADMIN_URL;
+test('独立临时数据库验证登录、上传、任务执行和结果读取',{skip:!adminUrl},async()=>{
+ const name='facial_test_'+randomBytes(8).toString('hex');const admin=new pg.Client({connectionString:adminUrl});await admin.connect();
+ await admin.query(`CREATE DATABASE "${name}"`);const u=new URL(adminUrl);u.pathname='/'+name;const c=new pg.Client({connectionString:u.href});let app,db;const originalFetch=globalThis.fetch;
+ try{
+ await c.connect();await c.query(`CREATE FUNCTION public.huamei_current_tenant() RETURNS text LANGUAGE sql STABLE AS $$ SELECT current_setting('app.tenant_id',true) $$;
+ CREATE SCHEMA rag;
+ CREATE TABLE rag.indexes(tenant_id text,index_id text,build_id text,status text,purpose text,knowledge_domain text,manifest_sha256 text,embedding_model text);
+ CREATE TABLE rag.index_build_inputs(tenant_id text,build_id text,item_id text,knowledge_id text,version int,metadata jsonb);
+ CREATE TABLE face_analysis_knowledge_bindings(institution_id text,index_id text,knowledge_purpose text,revision int,approval_reference text);
+ CREATE TABLE knowledge_intake_state(tenant_id text,payload jsonb);`);
+ await c.query(await readFile(new URL('../db/001_standalone.sql',import.meta.url),'utf8'));
+ await c.query("INSERT INTO rag.indexes VALUES('clinic-test','ridx_test','build-test','ready','internal_test','facial_analysis',$1,'test-model')",['a'.repeat(64)]);
+ await c.query("INSERT INTO face_analysis_knowledge_bindings VALUES('clinic-test','ridx_test','demo',1,'')");
+ const key=JSON.stringify({active_key_id:'v1',keys:{v1:randomBytes(32).toString('base64')}});
+ Object.assign(process.env,{FACIAL_DATABASE_URL:u.href,FACIAL_TENANT_ID:'clinic-test',FACIAL_ALLOW_DEMO_KNOWLEDGE:'true',FACIAL_LOGIN_PASSWORD:'test-login-password',FACIAL_SESSION_SECRET:'s'.repeat(48),FACIAL_SERVICE_AUTH_SECRET:'p'.repeat(48),FACIAL_ARTIFACT_SECRET:'a'.repeat(48),FACIAL_REPORT_KEYRING_JSON:key,HUAMEI_FIELD_ENCRYPTION_KEYRING_JSON:key,FACIAL_PROVIDER_URL:'http://analyzer.test/internal/v2/analyze',FACIAL_ALLOWED_ORIGINS:'http://localhost:4280'});
+ const {storage}=await import('../services/api/dist/storage.js');const memory=new Map();
+ storage.put=async({id,bytes,mime})=>{const ref={provider:'aliyun_oss',bucket:'fixture-bucket',key:id,sha256:(await import('node:crypto')).createHash('sha256').update(bytes).digest('hex'),size_bytes:bytes.length,mime_type:mime};memory.set(id,bytes);return ref;};
+ storage.signedUrl=async ref=>'https://fixture.example/'+ref.key;storage.get=async ref=>memory.get(ref.key);storage.remove=async ref=>memory.delete(ref.key);
+ let payload;
+ globalThis.fetch=async(url,opts)=>{if(String(url).includes('validate-image'))return new Response('{"valid":true}',{status:200});payload=JSON.parse(opts.body);return new Response(JSON.stringify({schema_version:'huamei.facial-provider-response.v2',institution_id:payload.institution_id,request_id:payload.request_id,execution_id:payload.execution_id,job_id:payload.job_id,authorization_id:payload.authorization_id,state_code:6,message:'未发现明确问题',partial_success:false,state_codes:[6],images:payload.photos.map((p,i)=>({photo_id:p.photo_id,image_index:i,state_code:6,message:'未发现明确问题',photo_condition:null,knowledge_items:[],unmatched_findings:[],finding_count:0,annotated_count:0,annotation_status:'not_needed',knowledge_status:'not_needed',image:null,report:'测试观察',warnings:[]})),report:'测试报告'}),{status:200});};
+ const {createApplication}=await import('../services/api/dist/main.js');db=await import('../services/api/dist/db.js');app=await createApplication();const server=app.getHttpAdapter().getInstance();await server.ready();
+ assert.equal((await server.inject({method:'GET',url:'/api/jobs'})).statusCode,401);
+ assert.equal((await server.inject({method:'POST',url:'/api/login',payload:{password:'test-login-password'}})).statusCode,403);
+ const login=await server.inject({method:'POST',url:'/api/login',headers:{origin:'http://localhost:4280'},payload:{password:'test-login-password'}});assert.equal(login.statusCode,200);
+ const headers={cookie:login.headers['set-cookie'].split(';')[0],origin:'http://localhost:4280'};
+ const created=await server.inject({method:'POST',url:'/api/jobs',headers,payload:{consent:true,message:'眼周',age:30}});assert.equal(created.statusCode,200,created.body);const id=created.json().id;
+ assert.equal((await server.inject({method:'POST',url:`/api/jobs/${id}/submit`,headers,payload:{}})).statusCode,400);
+ for(let i=0;i<3;i++)assert.equal((await server.inject({method:'POST',url:`/api/jobs/${id}/photos`,headers:{...headers,'content-type':'image/png'},payload:Buffer.from('fixture-'+i)})).statusCode,200);
+ assert.equal((await server.inject({method:'POST',url:`/api/jobs/${id}/photos`,headers:{...headers,'content-type':'image/png'},payload:Buffer.from('four')})).statusCode,400);
+ assert.equal((await server.inject({method:'POST',url:`/api/jobs/${id}/submit`,headers,payload:{}})).json().status,'queued');
+ assert.equal((await server.inject({method:'POST',url:`/api/jobs/${id}/photos`,headers:{...headers,'content-type':'image/png'},payload:Buffer.from('late')})).statusCode,409);
+ const worker=await import('../services/api/dist/worker.js');assert.equal(await worker.processOne(),true);assert.equal(await worker.processOne(),false);
+ const detail=(await server.inject({method:'GET',url:`/api/jobs/${id}`,headers})).json();assert.equal(detail.status,'succeeded');assert.equal(detail.report,'测试报告');assert.equal(detail.photos.length,3);
+ const saved=(await c.query('SELECT payload FROM facial_standalone.jobs WHERE id=$1',[id])).rows[0].payload;assert.equal(saved._encrypted,'huamei.field.a256gcm.v2');assert.equal(JSON.stringify(saved).includes('测试报告'),false);
+ assert.equal((await server.inject({method:'GET',url:'/api/media/'+detail.photos[0].id,headers})).statusCode,200);
+ assert.equal((await server.inject({method:'POST',url:`/api/jobs/${id}/submit`,headers,payload:{}})).json().status,'succeeded');
+ }finally{globalThis.fetch=originalFetch;if(app)await app.close();if(db)await db.pool.end();await c.end();await admin.query(`DROP DATABASE "${name}" WITH (FORCE)`);await admin.end();}
+});

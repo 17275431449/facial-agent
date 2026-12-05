@@ -1,0 +1,25 @@
+{
+  "name": "@facial/object-storage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ali-oss": "^6.23.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    },
+    "./media-url": {
+      "types": "./src/media-url.d.mts",
+      "default": "./src/media-url.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.mjs"
+  }
+}

@@ -1,0 +1,27 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.runtime/
+*.tsbuildinfo
+.DS_Store
+# 本地凭据、运行数据与验证截图不进入源码仓库。
+*apiKey*.csv
+*AccessKey*.csv
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.dump
+*.backup
+*.sqlite3
+*.db
+output/
+uploads/
+logs/
+/ui-*.png

@@ -1,0 +1,28 @@
+{
+  "name": "facial-agent-standalone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/web",
+    "services/api",
+    "packages/object-storage"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @facial/api && npm run build --workspace @facial/web",
+    "dev": "node scripts/start.mjs",
+    "start": "node scripts/start.mjs",
+    "setup": "node scripts/setup.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs && npm run typecheck --workspace @facial/api && npm run typecheck --workspace @facial/web",
+    "test:python": "cd services/analyzer && .venv/bin/python -m unittest discover -s tests -v"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.20.5",
+    "@types/pg": "8.23.1"
+  }
+}

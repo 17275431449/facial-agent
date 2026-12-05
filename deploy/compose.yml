@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    env_file: ../.runtime/node.env
+    environment:
+      FACIAL_API_HOST: 0.0.0.0
+      FACIAL_PROVIDER_URL: http://analyzer:8767/internal/v2/analyze
+    ports:
+      - "127.0.0.1:4280:4280"
+    init: true
+    stop_grace_period: 11m
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  analyzer:
+    platform: linux/amd64
+    build:
+      context: ../services/analyzer
+    env_file: ../.runtime/python.env
+    environment:
+      FACIAL_ARTIFACT_ENDPOINT: http://api:4280/internal/v1/facial-artifacts
+      FACIAL_FONT_PATH: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+    command: ["python", "-m", "facial_agent.api", "--host", "0.0.0.0", "--port", "8767", "--env-file", "/dev/null"]
+    init: true
+    stop_grace_period: 11m
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,410 @@
+{
+  "$defs": {
+    "ImageResult": {
+      "additionalProperties": false,
+      "properties": {
+        "photo_id": {
+          "title": "Photo Id",
+          "type": "string"
+        },
+        "image_index": {
+          "title": "Image Index",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "state_code": {
+          "$ref": "#/$defs/StateCode"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "photo_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhotoCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "七种照片情况之一；尚未完成可靠判断时为null"
+        },
+        "knowledge_items": {
+          "description": "仅包含语义复核后实际采用的知识条目，按照片观察逐项对应",
+          "items": {
+            "$ref": "#/$defs/MatchedKnowledge"
+          },
+          "title": "Knowledge Items",
+          "type": "array"
+        },
+        "unmatched_findings": {
+          "description": "未匹配到知识的明确观察，不生成成因或方案",
+          "items": {
+            "$ref": "#/$defs/UnmatchedFinding"
+          },
+          "title": "Unmatched Findings",
+          "type": "array"
+        },
+        "finding_count": {
+          "default": 0,
+          "title": "Finding Count",
+          "type": "integer",
+          "minimum": 0
+        },
+        "annotated_count": {
+          "default": 0,
+          "title": "Annotated Count",
+          "type": "integer",
+          "minimum": 0
+        },
+        "annotation_status": {
+          "default": "not_needed",
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable",
+            "failed",
+            "not_needed"
+          ],
+          "title": "Annotation Status",
+          "type": "string"
+        },
+        "knowledge_status": {
+          "default": "not_needed",
+          "enum": [
+            "matched",
+            "partial",
+            "unmatched",
+            "not_needed"
+          ],
+          "title": "Knowledge Status",
+          "type": "string"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutputImage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "report": {
+          "default": "",
+          "title": "Report",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "photo_id",
+        "image_index",
+        "state_code",
+        "message"
+      ],
+      "title": "ImageResult",
+      "type": "object"
+    },
+    "KnowledgePlans": {
+      "additionalProperties": false,
+      "properties": {
+        "basic": {
+          "title": "Basic",
+          "type": "string"
+        },
+        "exquisite": {
+          "title": "Exquisite",
+          "type": "string"
+        },
+        "high": {
+          "title": "High",
+          "type": "string"
+        }
+      },
+      "required": [
+        "basic",
+        "exquisite",
+        "high"
+      ],
+      "title": "KnowledgePlans",
+      "type": "object"
+    },
+    "MatchedKnowledge": {
+      "additionalProperties": false,
+      "properties": {
+        "item_name": {
+          "description": "语义匹配后实际采用的知识库部位名称",
+          "title": "Item Name",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "observed_problem": {
+          "description": "视觉模型识别的问题名称，可以与知识库名称不同",
+          "title": "Observed Problem",
+          "type": "string"
+        },
+        "location": {
+          "description": "照片中的具体位置，左右以画面为准",
+          "title": "Location",
+          "type": "string"
+        },
+        "current_status": {
+          "description": "照片中实际观察到的问题现状，不使用知识库通用占位文案",
+          "title": "Current Status",
+          "type": "string"
+        },
+        "cause": {
+          "description": "知识库的一般成因资料，不代表对本人的成因判断",
+          "title": "Cause",
+          "type": "string"
+        },
+        "improve_method": {
+          "description": "知识库改善思路原文",
+          "title": "Improve Method",
+          "type": "string"
+        },
+        "plans": {
+          "$ref": "#/$defs/KnowledgePlans",
+          "description": "知识库基础、精致、高定三档方案原文，不代表个体化推荐"
+        },
+        "cause_available": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "item_name",
+        "module",
+        "observed_problem",
+        "location",
+        "current_status",
+        "cause",
+        "improve_method",
+        "plans"
+      ],
+      "title": "MatchedKnowledge",
+      "type": "object"
+    },
+    "OutputImage": {
+      "additionalProperties": false,
+      "properties": {
+        "mime_type": {
+          "enum": [
+            "image/jpeg",
+            "image/png"
+          ],
+          "title": "Mime Type",
+          "type": "string"
+        },
+        "image_url": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "title": "Image Url",
+          "type": "string",
+          "pattern": "^https://",
+          "format": "uri"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "exclusiveMinimum": 0,
+          "maximum": 5242880,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "annotated",
+            "original"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mime_type",
+        "image_url",
+        "sha256",
+        "size_bytes",
+        "kind"
+      ],
+      "title": "OutputImage",
+      "type": "object"
+    },
+    "PhotoCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/PhotoConditionCode"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "note": {
+          "description": "本地定位或模型对拍摄条件、可观察范围及局限的说明",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "note"
+      ],
+      "title": "PhotoCondition",
+      "type": "object"
+    },
+    "PhotoConditionCode": {
+      "enum": [
+        "observable",
+        "partially_observable",
+        "unreliable_location",
+        "no_reliable_face",
+        "multiple_faces",
+        "model_unobservable",
+        "invalid_file"
+      ],
+      "title": "PhotoConditionCode",
+      "type": "string"
+    },
+    "StateCode": {
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title": "StateCode",
+      "type": "integer"
+    },
+    "UnmatchedFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "observed_problem": {
+          "title": "Observed Problem",
+          "type": "string"
+        },
+        "location": {
+          "title": "Location",
+          "type": "string"
+        },
+        "current_status": {
+          "title": "Current Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "observed_problem",
+        "location",
+        "current_status"
+      ],
+      "title": "UnmatchedFinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "huamei.facial-provider-response.v2",
+      "default": "huamei.facial-provider-response.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "institution_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "job_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "execution_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "authorization_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "state_code": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "partial_success": {
+      "default": false,
+      "title": "Partial Success",
+      "type": "boolean"
+    },
+    "state_codes": {
+      "items": {
+        "$ref": "#/$defs/StateCode"
+      },
+      "title": "State Codes",
+      "type": "array"
+    },
+    "images": {
+      "items": {
+        "$ref": "#/$defs/ImageResult"
+      },
+      "title": "Images",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "report": {
+      "default": "",
+      "title": "Report",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "institution_id",
+    "request_id",
+    "job_id",
+    "execution_id",
+    "authorization_id",
+    "state_code",
+    "message",
+    "partial_success",
+    "state_codes",
+    "images",
+    "report"
+  ],
+  "title": "FacialProviderResponseV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.huamei.internal/facial-provider-response.v2.schema.json"
+}

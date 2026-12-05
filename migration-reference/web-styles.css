@@ -1,0 +1,53 @@
+:root { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; color: #352b2e; background: #f4f1ec; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+main { max-width: 1320px; padding: 0 36px; margin: auto; }
+a { color: #8f2f46; }
+.page-header { display: flex; gap: 14px; align-items: center; border-bottom: 1px solid #ded6d2; padding: 25px 0; }
+.page-header > a { margin-left: auto; font-size: 13px; }
+.brand-mark { display: grid; place-items: center; border-radius: 12px; background: #8f2f46; color: white; width: 44px; height: 44px; font-size: 25px; font-family: Georgia, serif; }
+.eyebrow { color: #927b83; font-size: 11px; letter-spacing: 1.2px; display: block; }
+h1 { font-size: 20px; font-weight: 600; margin: 4px 0 0; }
+.intro { padding: 32px 0 22px; }
+.intro h2 { font-size: 28px; margin: 0 0 10px; font-weight: 550; letter-spacing: -.6px; }
+.intro p, .muted { color: #8a7b81; font-size: 13px; }
+.conversation-picker { margin-bottom: 20px; }
+.conversation-picker form { display: flex; align-items: center; gap: 20px; }
+.conversation-picker label { font-weight: 550; font-size: 13px; white-space: nowrap; }
+.conversation-input { width: 100%; max-width: 640px; }
+.workspace { display: grid; gap: 20px; }
+.context-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.context-summary h2 { font-size: 19px; margin: 6px 0; }
+.context-summary p { font-size: 12px; color: #8a7b81; margin-bottom: 0; overflow-wrap: anywhere; }
+.context-card .ant-alert { margin-top: 18px; }
+.job-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.task-id { font-size: 12px; color: #7c6e72; display: block; margin-top: 5px; overflow-wrap: anywhere; }
+.workspace-grid { display: grid; grid-template-columns: minmax(280px, .85fr) minmax(0, 1.4fr); gap: 20px; align-items: start; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+figure { margin: 0 0 16px; min-width: 0; }
+figure img { display: block; width: 100%; height: 320px; object-fit: contain; background: #f3f0ed; border-radius: 10px; }
+figcaption { font-size: 12px; color: #817177; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; overflow-wrap: anywhere; }
+figcaption strong { color: #49373e; }
+figcaption p { margin: 0; width: 100%; }
+.private-photo { min-height: 90px; }
+.photo-download { display: inline-block; font-size: 12px; margin-top: 8px; }
+.drop-zone { display: flex; width: 100%; padding: 26px 14px; border: 1px dashed #c6a5b0; border-radius: 12px; flex-direction: column; align-items: center; gap: 10px; background: #fcf9f9; color: #6f4452; cursor: pointer; margin: 4px 0 16px; }
+.drop-zone:hover:not(:disabled) { background: #f8edf0; border-color: #8f2f46; }
+.drop-zone:disabled { opacity: .6; cursor: wait; }
+.drop-zone span:last-child { font-size: 11px; line-height: 1.7; color: #9d808b; }
+.upload-symbol { font-size: 30px; line-height: 1; font-weight: 300; }
+.local-photos figcaption { justify-content: space-between; }
+.local-photos figcaption > span { max-width: 120px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.photo-note { line-height: 1.7; margin: 16px 0; }
+.result-card .ant-empty { margin: 55px 0; }
+.result-card .ant-alert { margin-bottom: 18px; }
+.report-actions { display: flex; justify-content: flex-end; gap: 8px; border-bottom: 1px solid #eee6e8; padding-bottom: 15px; }
+.report { padding-top: 10px; overflow-wrap: anywhere; }
+.report h2 { font-size: 20px; }.report h3 { font-size: 17px; }.report h4 { font-size: 15px; color: #8f2f46; }
+.report p { white-space: pre-wrap; font-size: 14px; line-height: 1.9; color: #66545b; }
+.result-note { font-size: 12px; color: #a08c94; border-top: 1px solid #eee6e8; padding-top: 16px; margin-top: 22px; }
+.loading { text-align: center; padding: 50px; }
+footer { padding: 35px 0; text-align: center; font-size: 11px; color: #a5959b; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+@media (max-width: 850px) { main { padding: 0 18px; }.workspace-grid { grid-template-columns: 1fr; }.intro h2 { font-size: 23px; }.conversation-picker form { flex-direction: column; align-items: stretch; gap: 10px; }.context-summary { align-items: flex-start; flex-direction: column; }.job-heading { align-items: flex-start; flex-direction: column; } }

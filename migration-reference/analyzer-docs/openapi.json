@@ -1,0 +1,728 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "面部分析子Agent API",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "summary": "Live",
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Ready",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/analyze": {
+      "post": {
+        "summary": "Analyze",
+        "operationId": "analyze_internal_v2_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ServiceSignature": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyzeResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "huamei.facial-provider-response.v2",
+            "title": "Schema Version",
+            "default": "huamei.facial-provider-response.v2"
+          },
+          "institution_id": {
+            "type": "string",
+            "title": "Institution Id",
+            "default": ""
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id",
+            "default": ""
+          },
+          "execution_id": {
+            "type": "string",
+            "title": "Execution Id",
+            "default": ""
+          },
+          "authorization_id": {
+            "type": "string",
+            "title": "Authorization Id",
+            "default": ""
+          },
+          "state_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StateCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "partial_success": {
+            "type": "boolean",
+            "title": "Partial Success",
+            "default": false
+          },
+          "state_codes": {
+            "items": {
+              "$ref": "#/components/schemas/StateCode"
+            },
+            "type": "array",
+            "title": "State Codes"
+          },
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/ImageResult"
+            },
+            "type": "array",
+            "title": "Images"
+          },
+          "report": {
+            "type": "string",
+            "title": "Report",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "state_code",
+          "message"
+        ],
+        "title": "AnalyzeResponse"
+      },
+      "ImageResult": {
+        "properties": {
+          "photo_id": {
+            "type": "string",
+            "title": "Photo Id"
+          },
+          "image_index": {
+            "type": "integer",
+            "title": "Image Index"
+          },
+          "state_code": {
+            "$ref": "#/components/schemas/StateCode"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "photo_condition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhotoCondition"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "七种照片情况之一；尚未完成可靠判断时为null"
+          },
+          "knowledge_items": {
+            "items": {
+              "$ref": "#/components/schemas/MatchedKnowledge"
+            },
+            "type": "array",
+            "title": "Knowledge Items",
+            "description": "仅包含语义复核后实际采用的知识条目，按照片观察逐项对应"
+          },
+          "unmatched_findings": {
+            "items": {
+              "$ref": "#/components/schemas/UnmatchedFinding"
+            },
+            "type": "array",
+            "title": "Unmatched Findings",
+            "description": "未匹配到知识的明确观察，不生成成因或方案"
+          },
+          "finding_count": {
+            "type": "integer",
+            "title": "Finding Count",
+            "default": 0
+          },
+          "annotated_count": {
+            "type": "integer",
+            "title": "Annotated Count",
+            "default": 0
+          },
+          "annotation_status": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable",
+              "failed",
+              "not_needed"
+            ],
+            "title": "Annotation Status",
+            "default": "not_needed"
+          },
+          "knowledge_status": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "partial",
+              "unmatched",
+              "not_needed"
+            ],
+            "title": "Knowledge Status",
+            "default": "not_needed"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OutputImage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "report": {
+            "type": "string",
+            "title": "Report",
+            "default": ""
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "photo_id",
+          "image_index",
+          "state_code",
+          "message"
+        ],
+        "title": "ImageResult"
+      },
+      "KnowledgePlans": {
+        "properties": {
+          "basic": {
+            "type": "string",
+            "title": "Basic"
+          },
+          "exquisite": {
+            "type": "string",
+            "title": "Exquisite"
+          },
+          "high": {
+            "type": "string",
+            "title": "High"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "basic",
+          "exquisite",
+          "high"
+        ],
+        "title": "KnowledgePlans"
+      },
+      "MatchedKnowledge": {
+        "properties": {
+          "item_name": {
+            "type": "string",
+            "title": "Item Name",
+            "description": "语义匹配后实际采用的知识库部位名称"
+          },
+          "module": {
+            "type": "string",
+            "title": "Module"
+          },
+          "observed_problem": {
+            "type": "string",
+            "title": "Observed Problem",
+            "description": "视觉模型识别的问题名称，可以与知识库名称不同"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "description": "照片中的具体位置，左右以画面为准"
+          },
+          "current_status": {
+            "type": "string",
+            "title": "Current Status",
+            "description": "照片中实际观察到的问题现状，不使用知识库通用占位文案"
+          },
+          "cause": {
+            "type": "string",
+            "title": "Cause",
+            "description": "知识库的一般成因资料，不代表对本人的成因判断"
+          },
+          "improve_method": {
+            "type": "string",
+            "title": "Improve Method",
+            "description": "知识库改善思路原文"
+          },
+          "plans": {
+            "$ref": "#/components/schemas/KnowledgePlans",
+            "description": "知识库基础、精致、高定三档方案原文，不代表个体化推荐"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_name",
+          "module",
+          "observed_problem",
+          "location",
+          "current_status",
+          "cause",
+          "improve_method",
+          "plans"
+        ],
+        "title": "MatchedKnowledge"
+      },
+      "OutputImage": {
+        "properties": {
+          "mime_type": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "title": "Mime Type"
+          },
+          "image_url": {
+            "type": "string",
+            "maxLength": 8192,
+            "pattern": "^https://",
+            "title": "Image Url"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "maximum": 5242880.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Size Bytes"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "annotated",
+              "original"
+            ],
+            "title": "Kind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mime_type",
+          "image_url",
+          "sha256",
+          "size_bytes",
+          "kind"
+        ],
+        "title": "OutputImage"
+      },
+      "PhotoCondition": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/PhotoConditionCode"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "description": "本地定位或模型对拍摄条件、可观察范围及局限的说明"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "label",
+          "note"
+        ],
+        "title": "PhotoCondition"
+      },
+      "PhotoConditionCode": {
+        "type": "string",
+        "enum": [
+          "observable",
+          "partially_observable",
+          "unreliable_location",
+          "no_reliable_face",
+          "multiple_faces",
+          "model_unobservable",
+          "invalid_file"
+        ],
+        "title": "PhotoConditionCode"
+      },
+      "StateCode": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "title": "StateCode"
+      },
+      "UnmatchedFinding": {
+        "properties": {
+          "observed_problem": {
+            "type": "string",
+            "title": "Observed Problem"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location"
+          },
+          "current_status": {
+            "type": "string",
+            "title": "Current Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "observed_problem",
+          "location",
+          "current_status"
+        ],
+        "title": "UnmatchedFinding"
+      },
+      "ImageInput": {
+        "additionalProperties": false,
+        "properties": {
+          "photo_id": {
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$",
+            "title": "Photo Id",
+            "type": "string"
+          },
+          "image_url": {
+            "maxLength": 8192,
+            "pattern": "^https://",
+            "title": "Image Url",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "mime_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "title": "Mime Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "photo_id",
+          "image_url",
+          "sha256",
+          "mime_type"
+        ],
+        "title": "ImageInput",
+        "type": "object"
+      },
+      "KnowledgeReference": {
+        "additionalProperties": false,
+        "properties": {
+          "knowledge_domain": {
+            "const": "facial_analysis",
+            "title": "Knowledge Domain",
+            "type": "string"
+          },
+          "tenant_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "index_id": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "title": "Index Id",
+            "type": "string"
+          },
+          "binding_version": {
+            "minimum": 1,
+            "title": "Binding Version",
+            "type": "integer"
+          },
+          "knowledge_purpose": {
+            "enum": [
+              "demo",
+              "release"
+            ],
+            "title": "Knowledge Purpose",
+            "type": "string"
+          },
+          "manifest_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Manifest Sha256",
+            "type": "string"
+          },
+          "embedding_model": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Embedding Model",
+            "type": "string"
+          },
+          "revoked_item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Revoked Item Ids",
+            "type": "array"
+          },
+          "now": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Now",
+            "type": "string"
+          }
+        },
+        "required": [
+          "knowledge_domain",
+          "tenant_id",
+          "index_id",
+          "binding_version",
+          "knowledge_purpose",
+          "manifest_sha256",
+          "embedding_model",
+          "now"
+        ],
+        "title": "KnowledgeReference",
+        "type": "object"
+      },
+      "AnalyzeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "huamei.facial-provider-request.v2",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "institution_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+            "title": "Institution Id",
+            "type": "string"
+          },
+          "request_id": {
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "job_id": {
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "execution_id": {
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "title": "Execution Id",
+            "type": "string"
+          },
+          "authorization_id": {
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "title": "Authorization Id",
+            "type": "string"
+          },
+          "expires_at": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Expires At",
+            "type": "string"
+          },
+          "artifact_token": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Artifact Token",
+            "type": "string"
+          },
+          "knowledge_ref": {
+            "$ref": "#/components/schemas/KnowledgeReference"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/ImageInput"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Photos",
+            "type": "array"
+          },
+          "message": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Message",
+            "type": "string"
+          },
+          "focus_areas": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Focus Areas",
+            "type": "array"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "maximum": 120,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Age"
+          },
+          "budget": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Budget"
+          }
+        },
+        "required": [
+          "schema_version",
+          "institution_id",
+          "request_id",
+          "job_id",
+          "execution_id",
+          "authorization_id",
+          "expires_at",
+          "artifact_token",
+          "knowledge_ref",
+          "photos"
+        ],
+        "title": "AnalyzeRequest",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "ServiceSignature": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

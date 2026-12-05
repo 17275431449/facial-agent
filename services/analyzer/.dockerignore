@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements-runtime.lock
+!facial_agent/
+!facial_agent/**
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/web/

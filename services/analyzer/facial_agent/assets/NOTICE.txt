@@ -1,0 +1,11 @@
+本地人脸关键点模型
+名称：MediaPipe Face Landmarker float16 version 1
+来源：https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+官方文档：https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker
+SHA-256：64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+模型按官方来源原样保留，相关使用条款以Google官方发布为准。
+
+企业标注规则
+来源：用户提供的划线案例目录（78张图片），未复制照片文件。
+版本：huamei-before-v1
+规则区分案例提取和用户授权的同类轮廓扩展，不包含术后效果预测。

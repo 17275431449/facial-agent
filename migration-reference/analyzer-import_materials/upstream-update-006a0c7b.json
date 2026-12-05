@@ -1,0 +1,78 @@
+{
+  "kind": "immutable-upstream-provenance",
+  "base_commit": "020b32c64ed0f79c7a2fdd15449358624793146b",
+  "commit": "006a0c7b8c340e57694b1234f73c37f5cd24952c",
+  "knowledge_source_commit": "020b32c64ed0f79c7a2fdd15449358624793146b",
+  "knowledge_source_sha256": "229e8e6b3e053b90cf9b3ef4570f21e8c926f0c540a0850c10c871ed8f00b9f6",
+  "note": "Source hashes before adaptation. Not an adapted deployment manifest. Generated output, caches and environment files are excluded.",
+  "records": [
+    {
+      "upstream_path": "README.md",
+      "sha256": "2650fd2bad0f6cb6c199631022345a375362bc1b5c25243d287ef2f6b21c3a76"
+    },
+    {
+      "upstream_path": "docs/openapi.json",
+      "sha256": "043a9e4fda29ee23dd984dcd528d20e78497cd727990d539f78dbc4b9b51d6e5"
+    },
+    {
+      "upstream_path": "docs/主Agent接口与部署.md",
+      "sha256": "18926237928650329b30edafca30e5dcfd9d394db069405ef2c36cda10997aa9"
+    },
+    {
+      "upstream_path": "facial_agent/api.py",
+      "sha256": "5e8d22a2066a19b485235e997d81d92f84d2f411e9f6b346ff46ef92f64e0c0b"
+    },
+    {
+      "upstream_path": "facial_agent/contracts.py",
+      "sha256": "ad9c24622bf0cebdd6bbb26c8c6f0c3e5c909a04bdc89949e3cd9df11818a055"
+    },
+    {
+      "upstream_path": "facial_agent/integration.py",
+      "sha256": "6564d911d9fc30f797d3c585c772964ff64dbfe97c2137767683dfe14705b270"
+    },
+    {
+      "upstream_path": "facial_agent/main.py",
+      "sha256": "2b0a82cff604ca9c1da8c1e4ec8f7506d33d29b0cac5e0364673215a047ad403"
+    },
+    {
+      "upstream_path": "facial_agent/report.py",
+      "sha256": "748871a5283453e84e0c8223d9f738944a95ee916880239fca17c00f82f384d7"
+    },
+    {
+      "upstream_path": "facial_agent/states.py",
+      "sha256": "fbfe03b7e17c59d5412479e12deeb7923fe861a2424a14af2f0acaf6d404d394"
+    },
+    {
+      "upstream_path": "facial_agent/vision.py",
+      "sha256": "5f4ea99b0e8b9852692c917b1d407ca3c8af219f65f9157c8a65983f9f0fb9ac"
+    },
+    {
+      "upstream_path": "facial_agent/web/app.js",
+      "sha256": "c571215e00c2fbb7c7369c9e26292e70b49ac917d6252148ea95e2438033c1e5"
+    },
+    {
+      "upstream_path": "tests/test_api.py",
+      "sha256": "0b9688a0c15f3d549080d7f6f52c8c387815a94063b0b3e9e491ed409e1e577f"
+    },
+    {
+      "upstream_path": "tests/test_pipeline.py",
+      "sha256": "6c67a7f8867401835d95b52a69d52764b9d5d7296345bd53db8730c7db841dc6"
+    },
+    {
+      "upstream_path": "tests/test_semantic.py",
+      "sha256": "1eeb64d6cb2b29cd0cbc5d7a4df80b7fabae0219af8a16b99fed499f18d2a2f1"
+    },
+    {
+      "upstream_path": "tests/test_states.py",
+      "sha256": "dd8a198707256a7dc3e30a14c45b0bdb15e01c8757227746ad66878b1c1bd005"
+    },
+    {
+      "upstream_path": "tests/test_vision.py",
+      "sha256": "760ef3dfcc34315a7e92c14fb802d0c632451ab3cd8a9328a54c3602337e66b4"
+    },
+    {
+      "upstream_path": "tests/test_web.py",
+      "sha256": "8bc85ac594e2b656503e774ee8171c77bacb12038ab6abdff99f099449c071cd"
+    }
+  ]
+}

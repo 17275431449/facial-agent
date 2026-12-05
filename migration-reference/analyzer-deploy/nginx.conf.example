@@ -1,0 +1,27 @@
+# 可选的内部TLS反向代理；仅允许受信服务网络访问，禁止直接面向浏览器。
+# 前端由 apps/facial-console 独立部署，不转发旧 Python 网页。
+# 替换内部域名、监听地址与证书路径，另以网络策略限制调用方。
+server {
+    listen 127.0.0.1:443 ssl;
+    server_name facial-agent.internal.example.com;
+    ssl_certificate /etc/ssl/facial-agent/fullchain.pem;
+    ssl_certificate_key /etc/ssl/facial-agent/privkey.pem;
+
+    client_max_body_size 128k;
+    client_body_timeout 30s;
+    client_body_buffer_size 128k;
+    access_log off;
+
+    location / {
+        proxy_pass http://127.0.0.1:8766;
+        proxy_set_header Host $host;
+        proxy_http_version 1.1;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 1200s;
+        proxy_send_timeout 1200s;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_next_upstream off;
+    }
+}

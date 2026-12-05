@@ -1,0 +1,209 @@
+{
+  "version": "huamei-before-v1",
+  "scope": "术前可见关注区域，不表示治疗操作或术后效果",
+  "color": "#FFFFFF",
+  "line_style": "dashed",
+  "label_style": "white_background_black_text",
+  "rules": {
+    "tear": {
+      "shape": "curve_arrow",
+      "closed": false,
+      "arrow": true,
+      "source": "case",
+      "reference": "微信图片_20261103130858.jpg（术前眼下曲线）",
+      "reference_items": [
+        "泪沟",
+        "泪沟的平整"
+      ],
+      "area": "眼下泪沟区"
+    },
+    "cheek": {
+      "shape": "curve_arrow",
+      "closed": false,
+      "arrow": true,
+      "source": "case",
+      "reference": "微信图片_20261103131229.jpg（术前松垂箭头）",
+      "reference_items": [
+        "苹果肌下垂"
+      ],
+      "area": "面颊"
+    },
+    "nasolabial": {
+      "shape": "curve_arrow",
+      "closed": false,
+      "arrow": true,
+      "source": "case",
+      "reference": "补充案例/已粘贴 2026-11-03 下午2.10.33.png",
+      "reference_items": [
+        "法令纹区"
+      ],
+      "area": "鼻唇沟"
+    },
+    "mouth_pouch": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "extension",
+      "reference": "口角案例曲线扩展为局部闭合范围，避免暗示提升效果",
+      "reference_items": [
+        "口角囊袋"
+      ],
+      "area": "口角外侧"
+    },
+    "jaw": {
+      "shape": "curve",
+      "closed": false,
+      "arrow": false,
+      "source": "case",
+      "reference": "补充案例/已粘贴 2026-11-03 下午2.08.48.png",
+      "reference_items": [
+        "下颌缘模糊"
+      ],
+      "area": "下颌缘"
+    },
+    "chin": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "case",
+      "reference": "补充案例/已粘贴 2026-11-03 下午2.14.05.png",
+      "reference_items": [
+        "下巴"
+      ],
+      "area": "下巴"
+    },
+    "brow": {
+      "shape": "curve",
+      "closed": false,
+      "arrow": false,
+      "source": "extension",
+      "reference": "眉弓侧面案例延伸为正面眉弓曲线",
+      "reference_items": [
+        "眉弓立体感"
+      ],
+      "area": "眉弓"
+    },
+    "double_c": {
+      "shape": "curve",
+      "closed": false,
+      "arrow": false,
+      "source": "extension",
+      "reference": "微信图片_20261103131022.jpg双C曲线，仅借用轮廓样式",
+      "reference_items": [
+        "双C线流畅感"
+      ],
+      "area": "眉间至鼻根过渡区"
+    },
+    "nose": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "extension",
+      "reference": "鼻部侧面虚线轮廓延伸为正面鼻部边界",
+      "reference_items": [
+        "鼻部"
+      ],
+      "area": "鼻部"
+    },
+    "nose_base": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "extension",
+      "reference": "鼻基底局部虚线轮廓，参照鼻部案例",
+      "reference_items": [
+        "鼻基底凹陷"
+      ],
+      "area": "鼻基底"
+    },
+    "marionette": {
+      "shape": "curve",
+      "closed": false,
+      "arrow": false,
+      "source": "extension",
+      "reference": "按口周纹路案例延伸口角向下曲线",
+      "reference_items": [
+        "木偶纹"
+      ],
+      "area": "口角下方"
+    },
+    "upper_socket": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "extension",
+      "reference": "按局部范围的虚线圈样式扩展",
+      "reference_items": [
+        "上眼窝饱满度"
+      ],
+      "area": "上眼窝"
+    },
+    "upper_lid": {
+      "shape": "curve",
+      "closed": false,
+      "arrow": false,
+      "source": "extension",
+      "reference": "按眼周贴合轮廓的虚线样式扩展",
+      "reference_items": [
+        "双眼皮的出彩"
+      ],
+      "area": "上眼睑"
+    },
+    "lower_lid": {
+      "shape": "curve",
+      "closed": false,
+      "arrow": false,
+      "source": "extension",
+      "reference": "按眼周贴合轮廓的虚线样式扩展",
+      "reference_items": [
+        "卧蚕的幼态"
+      ],
+      "area": "下眼睑"
+    },
+    "philtrum": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "extension",
+      "reference": "按局部范围的虚线圈样式扩展",
+      "reference_items": [
+        "人中脊区"
+      ],
+      "area": "人中"
+    },
+    "lips": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "extension",
+      "reference": "沿唇缘绘制白色虚线闭合轮廓",
+      "reference_items": [
+        "红唇区",
+        "唇部"
+      ],
+      "area": "唇部"
+    },
+    "lower_pillar": {
+      "shape": "curve",
+      "closed": false,
+      "arrow": false,
+      "source": "extension",
+      "reference": "按口周局部虚线样式扩展",
+      "reference_items": [
+        "下唇支柱区"
+      ],
+      "area": "下唇下方"
+    },
+    "forehead": {
+      "shape": "closed_contour",
+      "closed": true,
+      "arrow": false,
+      "source": "extension",
+      "reference": "按局部范围的虚线圈样式扩展",
+      "reference_items": [
+        "额部"
+      ],
+      "area": "额部"
+    }
+  }
+}

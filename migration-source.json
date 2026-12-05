@@ -1,0 +1,485 @@
+{
+  "source_commit": "b98745ade409c9665ab1be68e8f620ae96612a73",
+  "files": [
+    {
+      "source": "services/facial-agent/requirements.txt",
+      "destination": "services/analyzer/requirements.txt",
+      "sha256": "f2cd43208fb46cb46b0eaed3f9a324c872493bf5fc69ba943582652c27013e1a"
+    },
+    {
+      "source": "services/facial-agent/Dockerfile",
+      "destination": "services/analyzer/Dockerfile",
+      "sha256": "ba7cf5cce1738d2e2dc2826df54114e81188ad1c4dbae2aab7db9b1a5fa7b47a"
+    },
+    {
+      "source": "services/facial-agent/pyproject.toml",
+      "destination": "services/analyzer/pyproject.toml",
+      "sha256": "883046a7911a10e4e54c65fd40eb14002369d4e1ab7a32c12f1d425fd70b5967"
+    },
+    {
+      "source": "services/facial-agent/requirements-test.lock",
+      "destination": "services/analyzer/requirements-test.lock",
+      "sha256": "f487d9717c5566f512e8c0d1bd5830e98607934bea0a7a58487294dfdce7b3ed"
+    },
+    {
+      "source": "services/facial-agent/README.md",
+      "destination": "services/analyzer/README.md",
+      "sha256": "10786e65ec07411b86b54868347159de753e4194e5c4d477846da2cc56a68309"
+    },
+    {
+      "source": "services/facial-agent/.dockerignore",
+      "destination": "services/analyzer/.dockerignore",
+      "sha256": "7ef2705abccf1165b9f9fb3e799c538d64c4d52c21318ebb5f66cd98ccb5fe63"
+    },
+    {
+      "source": "services/facial-agent/.gitignore",
+      "destination": "services/analyzer/.gitignore",
+      "sha256": "2c4f0e7d08e821d5afe5a6e9dcde78aca22da521cd5b1185f219e817463e102f"
+    },
+    {
+      "source": "services/facial-agent/requirements-runtime.lock",
+      "destination": "services/analyzer/requirements-runtime.lock",
+      "sha256": "9d483ffeb3ebf67ca9b5aae10adb9309d6727c7b719ea0ece1c634d9a59ac52e"
+    },
+    {
+      "source": "services/facial-agent/.python-version",
+      "destination": "services/analyzer/.python-version",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "source": "services/facial-agent/migrations/001_demo_knowledge.sql",
+      "destination": "services/analyzer/migrations/001_demo_knowledge.sql",
+      "sha256": "35e0abe7d25f03d49f2159a35b45017f485a1af8fe61be723b8e51c530a0bd03"
+    },
+    {
+      "source": "services/facial-agent/import_materials/upstream-manifest.json",
+      "destination": "services/analyzer/import_materials/upstream-manifest.json",
+      "sha256": "f07b00f56d24469a2af6d77ec271e59a9c84aa99f0217a6a9dfea438a0db927b"
+    },
+    {
+      "source": "services/facial-agent/import_materials/upstream-update-006a0c7b.json",
+      "destination": "services/analyzer/import_materials/upstream-update-006a0c7b.json",
+      "sha256": "c3eb6a5a43f20b613c990f8ae1f75c9bbfc6fdb3d878b57526bbb05bf7609681"
+    },
+    {
+      "source": "services/facial-agent/import_materials/README.md",
+      "destination": "services/analyzer/import_materials/README.md",
+      "sha256": "1b58df5d7eb28232a8abbb08d5e5bf5634fd4dfd531906fea688c3025e18fa77"
+    },
+    {
+      "source": "services/facial-agent/import_materials/020b32c6/knowledge_data.py.source",
+      "destination": "services/analyzer/import_materials/020b32c6/knowledge_data.py.source",
+      "sha256": "229e8e6b3e053b90cf9b3ef4570f21e8c926f0c540a0850c10c871ed8f00b9f6"
+    },
+    {
+      "source": "services/facial-agent/deploy/nginx.conf.example",
+      "destination": "services/analyzer/deploy/nginx.conf.example",
+      "sha256": "50eba4b708ba456936b8b3bcbc93b58b3d8ed5ecd1616db6a36cf90a16dc8e32"
+    },
+    {
+      "source": "services/facial-agent/deploy/production.env.example",
+      "destination": "services/analyzer/deploy/production.env.example",
+      "sha256": "f4a5a016dee9f9ea8de4fb4a9b82a54487cc8102e0fb69dbec82fa1385bbe0ff"
+    },
+    {
+      "source": "services/facial-agent/deploy/facial-agent.service",
+      "destination": "services/analyzer/deploy/facial-agent.service",
+      "sha256": "b5168845fce367c03926657bfc26bbaf8e78f8beb5b53d97d53aacbb3cebaa82"
+    },
+    {
+      "source": "services/facial-agent/tests/support.py",
+      "destination": "services/analyzer/tests/support.py",
+      "sha256": "26673b0cae0e00bd9267f43110f21e142294bca0ef3927e4efdfbae8dee2b1ce"
+    },
+    {
+      "source": "services/facial-agent/tests/test_landmarks_render.py",
+      "destination": "services/analyzer/tests/test_landmarks_render.py",
+      "sha256": "f7c56255bd35c61d4c0b7c944837d8d58d907d3355da0a615004b36f401557d2"
+    },
+    {
+      "source": "services/facial-agent/tests/test_states.py",
+      "destination": "services/analyzer/tests/test_states.py",
+      "sha256": "0e4e874cccd520757517faa093d0da49bbb0b70402e3ca927bd0f9ebeb99afe5"
+    },
+    {
+      "source": "services/facial-agent/tests/test_semantic.py",
+      "destination": "services/analyzer/tests/test_semantic.py",
+      "sha256": "2c85c879b4babf684ca2f15c6d94856e79d5a45df3aefca90591179ae2a95deb"
+    },
+    {
+      "source": "services/facial-agent/tests/test_knowledge_import_domains.py",
+      "destination": "services/analyzer/tests/test_knowledge_import_domains.py",
+      "sha256": "d227a78bca7be6d01ba66998578987ba7db247d31ec0bd95764d6ee266ba32a5"
+    },
+    {
+      "source": "services/facial-agent/tests/test_knowledge_remote.py",
+      "destination": "services/analyzer/tests/test_knowledge_remote.py",
+      "sha256": "c4a6d5bc8636d6ec90cb8283da63a34191bcdb408bd4f79c8300b2debc18ce98"
+    },
+    {
+      "source": "services/facial-agent/tests/test_media.py",
+      "destination": "services/analyzer/tests/test_media.py",
+      "sha256": "a26da1c20f8c9031a7947d22168399bca400ac12047d4d11e3cf2191dcdee492"
+    },
+    {
+      "source": "services/facial-agent/tests/test_knowledge_availability.py",
+      "destination": "services/analyzer/tests/test_knowledge_availability.py",
+      "sha256": "1ab91eb62d2d5800e0d6c97559dc414b0d8f7be21fb7141bdcffeb53b1f2ec42"
+    },
+    {
+      "source": "services/facial-agent/tests/test_vision.py",
+      "destination": "services/analyzer/tests/test_vision.py",
+      "sha256": "be222547a4cd3be6f59bd558d155043c6d32545e0e54270f69c3470d73284c16"
+    },
+    {
+      "source": "services/facial-agent/tests/test_knowledge_normalization.py",
+      "destination": "services/analyzer/tests/test_knowledge_normalization.py",
+      "sha256": "e45f09b31b7bbb64543d3f9bbef86085c8e58f34cf5685301e98bc13091b7919"
+    },
+    {
+      "source": "services/facial-agent/tests/test_web_shutdown.py",
+      "destination": "services/analyzer/tests/test_web_shutdown.py",
+      "sha256": "7f694364a8caed6f71714a9ea7920e01fb84dfedfb187f1c7a6345346b1c0a99"
+    },
+    {
+      "source": "services/facial-agent/tests/test_api.py",
+      "destination": "services/analyzer/tests/test_api.py",
+      "sha256": "dbfae72a5fb2eea8c2ea66732a1ce9fc4dc0f16b3c89cb903b87025cc6b92aa1"
+    },
+    {
+      "source": "services/facial-agent/tests/test_cli.py",
+      "destination": "services/analyzer/tests/test_cli.py",
+      "sha256": "aea12de3e4930c2cb6fd73d70983329365671f4de41d4d3f41d799cf12f8c979"
+    },
+    {
+      "source": "services/facial-agent/tests/test_pipeline.py",
+      "destination": "services/analyzer/tests/test_pipeline.py",
+      "sha256": "016b803b05b9d53ee642bff949c5292951513ca201c479b029c0f37d0eaceff7"
+    },
+    {
+      "source": "services/facial-agent/tests/media_support.py",
+      "destination": "services/analyzer/tests/media_support.py",
+      "sha256": "7daa77b5cebdd3b59c3879362f154cf2a643ad76390247224f413ef0a8b4e45a"
+    },
+    {
+      "source": "services/facial-agent/tests/test_postgres.py",
+      "destination": "services/analyzer/tests/test_postgres.py",
+      "sha256": "7c37da1edfbce0634e962876690a24e055c0be1243ac0e3b998a31105055ec84"
+    },
+    {
+      "source": "services/facial-agent/tests/fixtures/knowledge-demo-v1.json",
+      "destination": "services/analyzer/tests/fixtures/knowledge-demo-v1.json",
+      "sha256": "2be6164924ff3fa3d8bdeacaa39a63bde9906caef302ad9e171195e5315fbaaf"
+    },
+    {
+      "source": "services/facial-agent/tests/fixtures/face_points.json",
+      "destination": "services/analyzer/tests/fixtures/face_points.json",
+      "sha256": "17641c46871c96d5fdf886ec1c72fe7d9109c942bd683ae1bdf14aadcbca6a5b"
+    },
+    {
+      "source": "services/facial-agent/docs/主Agent接口与部署.md",
+      "destination": "services/analyzer/docs/主Agent接口与部署.md",
+      "sha256": "fc14bdcf1f86c3fd4fbbe18a0c620b76650b07d232627f92a94c2bd4df342d65"
+    },
+    {
+      "source": "services/facial-agent/docs/openapi.json",
+      "destination": "services/analyzer/docs/openapi.json",
+      "sha256": "22b3cbfa5691b0c69b70680b3a13b6e3861ee630f265a383a2a57a02e7b84e69"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/service_auth.py",
+      "destination": "services/analyzer/facial_agent/service_auth.py",
+      "sha256": "125a101d9cebfcea13f5da9adf7d84ef488c77063fe65de22a97672c14114a1b"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/knowledge_store.py",
+      "destination": "services/analyzer/facial_agent/knowledge_store.py",
+      "sha256": "87badeb4d28071e11d1789eb11e620d241200bbda3a07d67b078ff4e8aaa131d"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/knowledge_import.py",
+      "destination": "services/analyzer/facial_agent/knowledge_import.py",
+      "sha256": "15c93979b4805b0f01473da0dee31c2134838bde15a3054b89cb6778ab09230d"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/media.py",
+      "destination": "services/analyzer/facial_agent/media.py",
+      "sha256": "4a38ecfd313d405e7459ee8abc37644a0e85cc3802568bd0856c6d21149dc8e1"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/semantic.py",
+      "destination": "services/analyzer/facial_agent/semantic.py",
+      "sha256": "50c4e6a9de57f102635855cb9a446faf3f8fa1ac887c3b3468341ab4003781f0"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/vision.py",
+      "destination": "services/analyzer/facial_agent/vision.py",
+      "sha256": "e670c205b3f288c281623bbb09248cdabbb4299a97d396768f2f28c8555fca3d"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/render.py",
+      "destination": "services/analyzer/facial_agent/render.py",
+      "sha256": "89edcf1417a2438e6fcbec2d03870a7db9fda84b948347a3362a758b250a4ab8"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/diagnostics.py",
+      "destination": "services/analyzer/facial_agent/diagnostics.py",
+      "sha256": "e7bee8d02b5bf51c7af38f59320b98d6345e1d97bbad60c217b34ce3edf52ed3"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/client.py",
+      "destination": "services/analyzer/facial_agent/client.py",
+      "sha256": "f3e4a5926ddabb5a754d8ac8f9e6f7994ea654c233f0f58babc45e4f836c88b1"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/tools.py",
+      "destination": "services/analyzer/facial_agent/tools.py",
+      "sha256": "72716ac6f70f633da81947dbc6d5fd01f24a945862ca2bd98b9a346397b655f6"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/landmarks.py",
+      "destination": "services/analyzer/facial_agent/landmarks.py",
+      "sha256": "66ed73be38df71f97548b4f5dab90dde049fa7347cd13f8b89d54372786d368d"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/__init__.py",
+      "destination": "services/analyzer/facial_agent/__init__.py",
+      "sha256": "894c60c6cf53b841c82e16f5df85eaa4921d483f5e99417351ceb57db6936a61"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/knowledge_types.py",
+      "destination": "services/analyzer/facial_agent/knowledge_types.py",
+      "sha256": "2e70dc8d18069611edb6790c0a1257bd2b1cfe5653599b8852b87ccf2df5f284"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/integration.py",
+      "destination": "services/analyzer/facial_agent/integration.py",
+      "sha256": "f5b2e7074af205f020eb36129530dd27f8531302450699b21a6a4d4a2137b990"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/api.py",
+      "destination": "services/analyzer/facial_agent/api.py",
+      "sha256": "d308a22026498aeed9871c0e3674f3e41f3d161516af2c14cb17f0d31867dca3"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/cli.py",
+      "destination": "services/analyzer/facial_agent/cli.py",
+      "sha256": "04a9a00dc0fd80247289885c921892a8cd968f186d93207a07a3969e6631c6b3"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/contracts.py",
+      "destination": "services/analyzer/facial_agent/contracts.py",
+      "sha256": "eb5bc4e052e626700cb390f5840c60844dbcd317287813c89a0cba061e3e051c"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/uploads.py",
+      "destination": "services/analyzer/facial_agent/uploads.py",
+      "sha256": "ad106cf1f55198538308b4103f177adcb66d4ba8c8657afd3b315e5cbbfe1643"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/main.py",
+      "destination": "services/analyzer/facial_agent/main.py",
+      "sha256": "a1a2ca30d39a1f686a6193dc583c1982f85580e3971a7e1e75b6b018e4e52301"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/states.py",
+      "destination": "services/analyzer/facial_agent/states.py",
+      "sha256": "fbfe03b7e17c59d5412479e12deeb7923fe861a2424a14af2f0acaf6d404d394"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/knowledge.py",
+      "destination": "services/analyzer/facial_agent/knowledge.py",
+      "sha256": "29c42f785055dfbd927343a9c0bc26bf6b847601aef68a375b8b4a802fd01fda"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/__main__.py",
+      "destination": "services/analyzer/facial_agent/__main__.py",
+      "sha256": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/report.py",
+      "destination": "services/analyzer/facial_agent/report.py",
+      "sha256": "748871a5283453e84e0c8223d9f738944a95ee916880239fca17c00f82f384d7"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/assets/face_landmarker.task",
+      "destination": "services/analyzer/facial_agent/assets/face_landmarker.task",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/assets/NOTICE.txt",
+      "destination": "services/analyzer/facial_agent/assets/NOTICE.txt",
+      "sha256": "0dccade1421ceb2eeae1fe48ff5476b418e1f4ec316045fb57ce694b5fc55b05"
+    },
+    {
+      "source": "services/facial-agent/facial_agent/assets/annotation_rules.json",
+      "destination": "services/analyzer/facial_agent/assets/annotation_rules.json",
+      "sha256": "7fb332ca2243e2116eb373e14dc72d39318b4704817dd8beaecface72bf8f79c"
+    },
+    {
+      "source": "apps/facial-console/index.html",
+      "destination": "apps/web/index.html",
+      "sha256": "63fc0e7a3f0f7477c0b19f31a8d754ba9f03c7810dc49b576a3a0e1d214202bb"
+    },
+    {
+      "source": "apps/facial-console/README.md",
+      "destination": "apps/web/README.md",
+      "sha256": "5049264ac81d28e16d0bdb6afb6c762af4b4f3683b62b2aa91047dcb61039857"
+    },
+    {
+      "source": "apps/facial-console/package-lock.json",
+      "destination": "apps/web/package-lock.json",
+      "sha256": "55adacff1a52a32e715dd4ab8e7f6a3ff62d59b4d49484c3e22ac352e2a3dc02"
+    },
+    {
+      "source": "apps/facial-console/package.json",
+      "destination": "apps/web/package.json",
+      "sha256": "0eab3da01c70632d7f4b706e3b8699acb89ed4fd7ada391d07483075267c8962"
+    },
+    {
+      "source": "apps/facial-console/tsconfig.json",
+      "destination": "apps/web/tsconfig.json",
+      "sha256": "f8797dec58a6abcf68ff53108e07275365df7b38b25958c3761d6469ddd0a579"
+    },
+    {
+      "source": "apps/facial-console/playwright.config.ts",
+      "destination": "apps/web/playwright.config.ts",
+      "sha256": "b753cf5860fbc2188bac8a6924ef4903fc5c15dbe8fdb8af1ca575eea9bbcf12"
+    },
+    {
+      "source": "apps/facial-console/vite.config.ts",
+      "destination": "apps/web/vite.config.ts",
+      "sha256": "a592c3ac798c1b0f7bca6d95d69b9c87c51cfc85e80401e7dd3ed50a6c2dd41d"
+    },
+    {
+      "source": "apps/facial-console/vitest.config.ts",
+      "destination": "apps/web/vitest.config.ts",
+      "sha256": "0306194b6848712e54f9ca7a213808f50c67f29df06d47c10458830730a42f59"
+    },
+    {
+      "source": "apps/facial-console/tests/browser/workspace.spec.ts",
+      "destination": "apps/web/tests/browser/workspace.spec.ts",
+      "sha256": "00cfa8a49b7b12d1f338dd17dde8fc2517d5ebad99aab7a3c3947211b68ce93c"
+    },
+    {
+      "source": "apps/facial-console/src/App.tsx",
+      "destination": "apps/web/src/App.tsx",
+      "sha256": "059e0ae5f97f4096caa87253781ed6eab297458a202daebf3e6f74f8b90958af"
+    },
+    {
+      "source": "apps/facial-console/src/main.tsx",
+      "destination": "apps/web/src/main.tsx",
+      "sha256": "f485cb1d75034f61a533283d708bd06f93fd21f6a61d58d108fc42d32e856134"
+    },
+    {
+      "source": "apps/facial-console/src/photos.ts",
+      "destination": "apps/web/src/photos.ts",
+      "sha256": "53b124e5f9838a28fe127f43fd6abb745741a4345d2076f6097b69c67d9697a6"
+    },
+    {
+      "source": "apps/facial-console/src/styles.css",
+      "destination": "apps/web/src/styles.css",
+      "sha256": "0159e572c4347d576aee0aaa9ea6bce00608c56662d7538357132559380bfb05"
+    },
+    {
+      "source": "apps/facial-console/src/App.test.tsx",
+      "destination": "apps/web/src/App.test.tsx",
+      "sha256": "698b6fa17984bda2193269f1619611a5655dd5b77dd24a2faf1514ded917e4a0"
+    },
+    {
+      "source": "apps/facial-console/src/test-setup.ts",
+      "destination": "apps/web/src/test-setup.ts",
+      "sha256": "ded4e796c76cb5c25dfdd4a00de9146e9a3fc7846a7c4c3669e4674ff8c3f848"
+    },
+    {
+      "source": "apps/facial-console/src/api.ts",
+      "destination": "apps/web/src/api.ts",
+      "sha256": "689135f22541d3cce5ed9f063bef2aed454021943c4d552bf03d9ee54a041141"
+    },
+    {
+      "source": "apps/facial-console/src/session.ts",
+      "destination": "apps/web/src/session.ts",
+      "sha256": "57d0fbf91deedc04de13b3bcab1ee7c78a6600f7cc233c9add758ff4d1fed813"
+    },
+    {
+      "source": "apps/facial-console/src/PrivatePhoto.tsx",
+      "destination": "apps/web/src/PrivatePhoto.tsx",
+      "sha256": "7eab07b2a764f3e1afd05402cd76ef1302dce7fdf414cbd43ed27f87bf81da3c"
+    },
+    {
+      "source": "apps/facial-console/src/Report.tsx",
+      "destination": "apps/web/src/Report.tsx",
+      "sha256": "d5f11af27052a079aaaf6d48a0e2b5df2aa2a6bd3b15dadb279f9b7a8670787f"
+    },
+    {
+      "source": "apps/facial-console/src/session.test.ts",
+      "destination": "apps/web/src/session.test.ts",
+      "sha256": "381f9dbb2736ba6b9d7eb2bc73544b996a0e205f0179cfbe673c4a1dbc8a0699"
+    },
+    {
+      "source": "apps/facial-console/src/api.test.ts",
+      "destination": "apps/web/src/api.test.ts",
+      "sha256": "5b328e8fed419709ac1a31dab2fb49426d958123465230cefaf755ba93657588"
+    },
+    {
+      "source": "apps/facial-console/src/photos.test.ts",
+      "destination": "apps/web/src/photos.test.ts",
+      "sha256": "b51991cd88998db76f7be40c4701d00ddc4f23bd87d043c60c78f265458e4339"
+    },
+    {
+      "source": "packages/backend-object-storage/README.md",
+      "destination": "packages/object-storage/README.md",
+      "sha256": "b2804cfe3e6493cdb95cf509e4e69742b484bdf50aba264f33b7383ad844881e"
+    },
+    {
+      "source": "packages/backend-object-storage/package.json",
+      "destination": "packages/object-storage/package.json",
+      "sha256": "73dcb98cc3cdde254b9f5bf3e4785868ca7672f7d0a3d47b2704e06ddc90cd81"
+    },
+    {
+      "source": "packages/backend-object-storage/tests/download-url.mjs",
+      "destination": "packages/object-storage/tests/download-url.mjs",
+      "sha256": "17cabbecdef08052373c036b5e250e97477424dc81000b8402837b506501780a"
+    },
+    {
+      "source": "packages/backend-object-storage/tests/objects.mjs",
+      "destination": "packages/object-storage/tests/objects.mjs",
+      "sha256": "3cb9d0d6bbfa8259b7709e8766ced0efc9ba77d77d2f9159a5c2177c46aac80b"
+    },
+    {
+      "source": "packages/backend-object-storage/src/media-url.d.mts",
+      "destination": "packages/object-storage/src/media-url.d.mts",
+      "sha256": "b539d56ef0abf3b0a4436069a67cf1cfbd2162db073bad60e0e52eb86231b48f"
+    },
+    {
+      "source": "packages/backend-object-storage/src/index.d.mts",
+      "destination": "packages/object-storage/src/index.d.mts",
+      "sha256": "6bae86b3bcfe202a6020b2fa64857b53fffdf3e12714c0f5df65a725e8d43c38"
+    },
+    {
+      "source": "packages/backend-object-storage/src/index.mjs",
+      "destination": "packages/object-storage/src/index.mjs",
+      "sha256": "d1768e3b3f3394cff0959ca32382c3e787682db274f188b5f4beeb385678da77"
+    },
+    {
+      "source": "packages/backend-object-storage/src/media-url.mjs",
+      "destination": "packages/object-storage/src/media-url.mjs",
+      "sha256": "1e2e4e2e80502aa3395ec8409a6f220cd66faa683efdc0fc52a76a08ba53939d"
+    },
+    {
+      "source": "services/agent-orchestrator/app/knowledge_build/facial_card.py",
+      "destination": "services/analyzer/facial_agent/facial_card.py",
+      "sha256": "a57ac44cd0cbd456e67d059844358b1fb887c4c0b23f748f1483a6c61c0667c6"
+    },
+    {
+      "source": "services/agent-orchestrator/app/retrieval/repository.py",
+      "destination": "services/analyzer/facial_agent/shared_retrieval_source.py",
+      "sha256": "7f8d05f33f935cf85707c335a6e898b436b841bd8391330cc344ddb87560ddd0"
+    },
+    {
+      "source": "services/agent-orchestrator/app/retrieval/facial.py",
+      "destination": "services/analyzer/facial_agent/shared_facial_source.py",
+      "sha256": "3806b9ff9b0459823bff4894aa04b9e0bbe5322821edf2da5fd4d120de99104f"
+    }
+  ]
+}

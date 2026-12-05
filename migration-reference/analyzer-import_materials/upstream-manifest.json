@@ -1,0 +1,250 @@
+{
+  "commit": "020b32c64ed0f79c7a2fdd15449358624793146b",
+  "records": [
+    {
+      "upstream_path": ".python-version",
+      "imported_path": ".python-version",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "upstream_path": "README.md",
+      "imported_path": "README.md",
+      "sha256": "3401da7309d0b8d1e6ccd02fc79f840b10c38e932301e3730d3770a37d68a22f"
+    },
+    {
+      "upstream_path": "demo.py",
+      "imported_path": "demo.py",
+      "sha256": "15a7bc75d6577ea5eac425494d02f2aa8b4f518c8c186ffb87a98fca23345ecb"
+    },
+    {
+      "upstream_path": "deploy/facial-agent.service",
+      "imported_path": "deploy/facial-agent.service",
+      "sha256": "00c979f7d7b7ecf2206dc764129d7573953a03758075de4a5676ab523ea34f50"
+    },
+    {
+      "upstream_path": "deploy/macos/README.md",
+      "imported_path": "deploy/macos/README.md",
+      "sha256": "006424970aa5e3a6b933ebf4679d4e4c7d6c142c763e8ae2b887671635becda9"
+    },
+    {
+      "upstream_path": "deploy/macos/local.project2.facial-api.plist",
+      "imported_path": "deploy/macos/local.project2.facial-api.plist",
+      "sha256": "23eb4a76cb3b660df006d857ce8807b5e62a6ddd226c38f1417e46ba18090ab8"
+    },
+    {
+      "upstream_path": "deploy/macos/local.project2.facial-web.plist",
+      "imported_path": "deploy/macos/local.project2.facial-web.plist",
+      "sha256": "2deb3514d68fe8ca7e8c83596139237be761f10c191299084ac56c3cdc81de41"
+    },
+    {
+      "upstream_path": "deploy/nginx.conf.example",
+      "imported_path": "deploy/nginx.conf.example",
+      "sha256": "71b43a77a4dbee349deceed3d883b8a1f894dae0763c3b4d17d5a9adcf902862"
+    },
+    {
+      "upstream_path": "deploy/production.env.example",
+      "imported_path": "deploy/production.env.example",
+      "sha256": "a4192321ea45552a1e2e9359a888a03c103bbb68245207591abad8c1c582dc67"
+    },
+    {
+      "upstream_path": "docs/openapi.json",
+      "imported_path": "docs/openapi.json",
+      "sha256": "bae75edfb8eb1dea66fbe154dcf6f5a2a28cbf8a562d50ebf75edf9cfc2709d2"
+    },
+    {
+      "upstream_path": "examples/call_agent.py",
+      "imported_path": "examples/call_agent.py",
+      "sha256": "fc243411a0a3cb88fe553b4d87994d0388414b8cc95a48a290f332cc2e7d6000"
+    },
+    {
+      "upstream_path": "facial_agent/__init__.py",
+      "imported_path": "facial_agent/__init__.py",
+      "sha256": "4720ee1c04966039f45c7888f1f7d4164956343a0dccd1342af338f54dd59e3c"
+    },
+    {
+      "upstream_path": "facial_agent/__main__.py",
+      "imported_path": "facial_agent/__main__.py",
+      "sha256": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7"
+    },
+    {
+      "upstream_path": "facial_agent/api.py",
+      "imported_path": "facial_agent/api.py",
+      "sha256": "90401a6bdd202c5d5914370e6eda3f207a6513804284161cb8b39755abbbe86b"
+    },
+    {
+      "upstream_path": "facial_agent/assets/NOTICE.txt",
+      "imported_path": "facial_agent/assets/NOTICE.txt",
+      "sha256": "0dccade1421ceb2eeae1fe48ff5476b418e1f4ec316045fb57ce694b5fc55b05"
+    },
+    {
+      "upstream_path": "facial_agent/assets/annotation_rules.json",
+      "imported_path": "facial_agent/assets/annotation_rules.json",
+      "sha256": "7fb332ca2243e2116eb373e14dc72d39318b4704817dd8beaecface72bf8f79c"
+    },
+    {
+      "upstream_path": "facial_agent/assets/face_landmarker.task",
+      "imported_path": "facial_agent/assets/face_landmarker.task",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "upstream_path": "facial_agent/cli.py",
+      "imported_path": "facial_agent/cli.py",
+      "sha256": "a864507e7d393fa56b6bf3f1be40675b49d58cf15dea220ab36191535d9f33b2"
+    },
+    {
+      "upstream_path": "facial_agent/client.py",
+      "imported_path": "facial_agent/client.py",
+      "sha256": "c819bd33acab75e8d17cdccc7b8e78ad7dbb7478a4d7bd79dfb11ce4578435b3"
+    },
+    {
+      "upstream_path": "facial_agent/config.py",
+      "imported_path": "facial_agent/config.py",
+      "sha256": "d04fee6ea9c3aef163b683fa4a3198b53c1b1cfe01ef619c316770ab394f5954"
+    },
+    {
+      "upstream_path": "facial_agent/contracts.py",
+      "imported_path": "facial_agent/contracts.py",
+      "sha256": "3f33a0d09680357fce6df2ed430d8fcab452c637be12bc4a68be548bcced0784"
+    },
+    {
+      "upstream_path": "facial_agent/diagnostics.py",
+      "imported_path": "facial_agent/diagnostics.py",
+      "sha256": "e7bee8d02b5bf51c7af38f59320b98d6345e1d97bbad60c217b34ce3edf52ed3"
+    },
+    {
+      "upstream_path": "facial_agent/integration.py",
+      "imported_path": "facial_agent/integration.py",
+      "sha256": "504f101ed05a1010ab816cfc975323421479ca508432e6f842b670ebe4f3ef23"
+    },
+    {
+      "upstream_path": "facial_agent/knowledge.py",
+      "imported_path": "facial_agent/knowledge.py",
+      "sha256": "d610490945417203bb2eb5c0133c4bd66e61d34811f288078345c7cbda3975b1"
+    },
+    {
+      "upstream_path": "facial_agent/knowledge_data.py",
+      "imported_path": "import_materials/020b32c6/knowledge_data.py.source",
+      "sha256": "229e8e6b3e053b90cf9b3ef4570f21e8c926f0c540a0850c10c871ed8f00b9f6"
+    },
+    {
+      "upstream_path": "facial_agent/landmarks.py",
+      "imported_path": "facial_agent/landmarks.py",
+      "sha256": "66ed73be38df71f97548b4f5dab90dde049fa7347cd13f8b89d54372786d368d"
+    },
+    {
+      "upstream_path": "facial_agent/main.py",
+      "imported_path": "facial_agent/main.py",
+      "sha256": "8d5b5d20e14ff81928d8e7945dd9cf8d782eecf9d326331c7234ef07d613382f"
+    },
+    {
+      "upstream_path": "facial_agent/render.py",
+      "imported_path": "facial_agent/render.py",
+      "sha256": "89edcf1417a2438e6fcbec2d03870a7db9fda84b948347a3362a758b250a4ab8"
+    },
+    {
+      "upstream_path": "facial_agent/semantic.py",
+      "imported_path": "facial_agent/semantic.py",
+      "sha256": "50c4e6a9de57f102635855cb9a446faf3f8fa1ac887c3b3468341ab4003781f0"
+    },
+    {
+      "upstream_path": "facial_agent/server.py",
+      "imported_path": "facial_agent/server.py",
+      "sha256": "2f02edb0521f19babffe568304906630c8624b6a032020a98cac66a2caf3095b"
+    },
+    {
+      "upstream_path": "facial_agent/states.py",
+      "imported_path": "facial_agent/states.py",
+      "sha256": "701ddec52e6d6ac96c38b0d158dfc9ad0cb396376ad04a60d5c4f697a7caa07e"
+    },
+    {
+      "upstream_path": "facial_agent/tools.py",
+      "imported_path": "facial_agent/tools.py",
+      "sha256": "71fb8d8f2afe1258c02bdfeec036e49094a9032257c1ef0dcbe4dad9d55ab374"
+    },
+    {
+      "upstream_path": "facial_agent/uploads.py",
+      "imported_path": "facial_agent/uploads.py",
+      "sha256": "7f86295cd72499dd2119fc0f19e2a7c840ea499a45242693a1d56530fc1a4e09"
+    },
+    {
+      "upstream_path": "facial_agent/vision.py",
+      "imported_path": "facial_agent/vision.py",
+      "sha256": "d2f6673fd60acee57f42e3625243f81425f0c9380d830d9681dfa30a86fbdc9b"
+    },
+    {
+      "upstream_path": "facial_agent/web/app.js",
+      "imported_path": "facial_agent/web/app.js",
+      "sha256": "b46c32a874eb09c41af7ec2d415e8ecae46dd74055e8e341dd0a9a6bb3e7ab2d"
+    },
+    {
+      "upstream_path": "facial_agent/web/index.html",
+      "imported_path": "facial_agent/web/index.html",
+      "sha256": "9cebcd9726a030137b0043c38ceba9192168a3ae0b86f9b22b9f70fe4bbff3e8"
+    },
+    {
+      "upstream_path": "facial_agent/web/style.css",
+      "imported_path": "facial_agent/web/style.css",
+      "sha256": "7e2d9d63d470ff737906bca693768da675450812f13ccad3facc29e1e8c96445"
+    },
+    {
+      "upstream_path": "pyproject.toml",
+      "imported_path": "pyproject.toml",
+      "sha256": "7fe046810c1a8bf870fc680021ce77ee5bfc6b0f2ac0944d4611c5b150ecece7"
+    },
+    {
+      "upstream_path": "requirements.txt",
+      "imported_path": "requirements.txt",
+      "sha256": "1df08445be2d7adbe3df78c630532cec6ebd50d9adc1f6595164d2009bd01109"
+    },
+    {
+      "upstream_path": "tests/fixtures/face_points.json",
+      "imported_path": "tests/fixtures/face_points.json",
+      "sha256": "17641c46871c96d5fdf886ec1c72fe7d9109c942bd683ae1bdf14aadcbca6a5b"
+    },
+    {
+      "upstream_path": "tests/test_api.py",
+      "imported_path": "tests/test_api.py",
+      "sha256": "6c172d17c7f0990f748f53829d6cadf9f7acded325a112df65f2ac99711f65ab"
+    },
+    {
+      "upstream_path": "tests/test_cli.py",
+      "imported_path": "tests/test_cli.py",
+      "sha256": "84811d6ef3f843263229fc7e2549ce23b5ba296b8d3877c0e888f074beb16e34"
+    },
+    {
+      "upstream_path": "tests/test_landmarks_render.py",
+      "imported_path": "tests/test_landmarks_render.py",
+      "sha256": "05c4c0198322419e67aaa48bcfd4399b44e84c8ef6fcf6bcda69c491d4cc1cc5"
+    },
+    {
+      "upstream_path": "tests/test_pipeline.py",
+      "imported_path": "tests/test_pipeline.py",
+      "sha256": "aeaecb0a3fcd70d77203b0381c4795c718c8fc5dfaf85a6469afa05ec096eb26"
+    },
+    {
+      "upstream_path": "tests/test_semantic.py",
+      "imported_path": "tests/test_semantic.py",
+      "sha256": "b397350825aa864665322b5cc6d6f219731dbc44b10fc47cf35b61da57116342"
+    },
+    {
+      "upstream_path": "tests/test_states.py",
+      "imported_path": "tests/test_states.py",
+      "sha256": "e0e2003b01d75c7f1fc15b1be56a1507a19f6077a80b6882f04e38c33cd12def"
+    },
+    {
+      "upstream_path": "tests/test_support.py",
+      "imported_path": "tests/test_support.py",
+      "sha256": "29f2eb3626c287467d33b1ec05386578386b5b127f88a78986fd106e84313b0c"
+    },
+    {
+      "upstream_path": "tests/test_vision.py",
+      "imported_path": "tests/test_vision.py",
+      "sha256": "469addbf10d88789aa758a704a7d013c9ae7a657f96d1ae40f5b1f5e8f2eea9e"
+    },
+    {
+      "upstream_path": "tests/test_web.py",
+      "imported_path": "tests/test_web.py",
+      "sha256": "17bda6adfa52813b036761aa292753d41035774881c3057b36e7d6ba20232c8d"
+    }
+  ]
+}

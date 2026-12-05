@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "ImageInput": {
+      "additionalProperties": false,
+      "properties": {
+        "photo_id": {
+          "pattern": "^[A-Za-z0-9_.-]{1,128}$",
+          "title": "Photo Id",
+          "type": "string"
+        },
+        "image_url": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "title": "Image Url",
+          "type": "string",
+          "pattern": "^https://",
+          "format": "uri"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "mime_type": {
+          "enum": [
+            "image/jpeg",
+            "image/png"
+          ],
+          "title": "Mime Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "photo_id",
+        "image_url",
+        "sha256",
+        "mime_type"
+      ],
+      "title": "ImageInput",
+      "type": "object"
+    },
+    "KnowledgeReference": {
+      "additionalProperties": false,
+      "properties": {
+        "tenant_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "index_id": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+          "title": "Index Id",
+          "type": "string"
+        },
+        "binding_version": {
+          "minimum": 1,
+          "title": "Binding Version",
+          "type": "integer"
+        },
+        "knowledge_purpose": {
+          "enum": [
+            "demo",
+            "release"
+          ],
+          "title": "Knowledge Purpose",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "embedding_model": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Embedding Model",
+          "type": "string"
+        },
+        "revoked_item_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 500,
+          "title": "Revoked Item Ids",
+          "type": "array"
+        },
+        "now": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Now",
+          "type": "string"
+        },
+        "knowledge_domain": {
+          "type": "string",
+          "const": "facial_analysis"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "index_id",
+        "binding_version",
+        "knowledge_purpose",
+        "manifest_sha256",
+        "embedding_model",
+        "now",
+        "knowledge_domain"
+      ],
+      "title": "KnowledgeReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "huamei.facial-provider-request.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "institution_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "job_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "execution_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "authorization_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "expires_at": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Expires At",
+      "type": "string"
+    },
+    "artifact_token": {
+      "maxLength": 8192,
+      "minLength": 1,
+      "title": "Artifact Token",
+      "type": "string"
+    },
+    "knowledge_ref": {
+      "$ref": "#/$defs/KnowledgeReference"
+    },
+    "photos": {
+      "items": {
+        "$ref": "#/$defs/ImageInput"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Photos",
+      "type": "array"
+    },
+    "message": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Message",
+      "type": "string"
+    },
+    "focus_areas": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Focus Areas",
+      "type": "array"
+    },
+    "age": {
+      "anyOf": [
+        {
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Age"
+    },
+    "budget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget"
+    }
+  },
+  "required": [
+    "schema_version",
+    "institution_id",
+    "request_id",
+    "job_id",
+    "execution_id",
+    "authorization_id",
+    "expires_at",
+    "artifact_token",
+    "knowledge_ref",
+    "photos"
+  ],
+  "title": "FacialProviderRequestV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.huamei.internal/facial-provider-request.v2.schema.json"
+}

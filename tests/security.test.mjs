@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {token,claims,equal,providerToken,session} from '../services/api/dist/auth.js';
+import {createFieldEncryption} from '../services/api/dist/copied/encryption.mjs';
+import {environments} from '../scripts/env.mjs';
+process.env.FACIAL_SERVICE_AUTH_SECRET='provider-'+randomBytes(32).toString('hex');
+process.env.FACIAL_SESSION_SECRET='session-'+randomBytes(32).toString('hex');
+test('执行凭据拒绝篡改、错误密钥和过期值',()=>{const secret='a'.repeat(48);const t=token({kind:'artifact',exp:Date.now()/1000+60,job:'one'},secret);assert.equal(claims(t,secret).job,'one');assert.throws(()=>claims(t,'b'.repeat(48)));assert.throws(()=>claims(t+'x',secret));assert.throws(()=>claims(token({exp:1},secret),secret));});
+test('会话拒绝其他用途的凭据',()=>{const t=token({kind:'artifact',exp:Date.now()/1000+60},process.env.FACIAL_SESSION_SECRET);assert.throws(()=>session({headers:{cookie:'facial_session='+t}}));});
+test('报告加密绑定任务身份',()=>{const cipher=createFieldEncryption({production:true,keyringJson:JSON.stringify({active_key_id:'v1',keys:{v1:randomBytes(32).toString('base64')}})});const a={tenantId:'clinic-one',scope:'facial.standalone.job',recordId:'a'};const enc=cipher.encryptJson({report:'测试报告'},a);assert.equal(cipher.decryptJson(enc,a).report,'测试报告');assert.throws(()=>cipher.decryptJson(enc,{...a,recordId:'b'}));assert.throws(()=>cipher.decryptJson(enc,{...a,tenantId:'clinic-two'}));});
+test('模型与数据库密钥按职责分发',()=>{const v={FACIAL_DATABASE_URL:'node-db',FACIAL_READER_DATABASE_URL:'reader-db',FACIAL_REPORT_KEYRING_JSON:'report-key',HUAMEI_FIELD_ENCRYPTION_KEYRING_JSON:'shared-key',HAI_API_KEY:'vision-key',HUAMEI_EMBEDDING_API_KEY:'embedding-key',HUAMEI_OSS_ACCESS_KEY_SECRET:'oss-key',HUAMEI_OSS_PUBLIC_ENDPOINT:'https://oss-cn-shanghai.aliyuncs.com',HUAMEI_OSS_BUCKET:'test-bucket',HUAMEI_OSS_PREFIX:'facial/local'};const e=environments(v);assert.equal(e.python.HAI_API_KEY,'vision-key');assert.equal(e.node.HAI_API_KEY,undefined);assert.equal(e.node.HUAMEI_EMBEDDING_API_KEY,undefined);for(const k of ['FACIAL_DATABASE_URL','FACIAL_REPORT_KEYRING_JSON','HUAMEI_FIELD_ENCRYPTION_KEYRING_JSON','HUAMEI_OSS_ACCESS_KEY_SECRET'])assert.equal(e.python[k],undefined);assert.equal(e.python.HUAMEI_MEDIA_OSS_PREFIX,'facial/local');});
